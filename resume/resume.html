@@ -91,6 +91,7 @@
   <div>▪ Python &amp; Go</div>
   <div>▪ Cloudflare (DNS, CDN &amp; Zero Trust)</div>
   <div>▪ Git &amp; SVN</div>
+  <div>▪ Keycloak (SSO &amp; Identity)</div>
 </div>
 
 <h2>Work History</h2>
@@ -99,6 +100,7 @@
   <div class="org">Newroz Technologies Limited — Dhaka</div>
   <ul>
     <li>Own the full infrastructure lifecycle for five production platforms (Hakim, eSIM, Loto, Travluence and internal data pipelines) — from provisioning through steady-state operation on <b>Amazon EKS, ECS, EC2</b> and <b>Docker</b>.</li>
+    <li>Provisioned the CrownRoutes <b>staging and production EKS clusters</b> with Terraform (Karpenter, Istio, Gateway API) and deployed services through <b>Kustomize</b> overlays and <b>ArgoCD</b> per environment (main, stage and prod).</li>
     <li>Codify infrastructure with <b>Terraform</b> and drive <b>GitOps</b> delivery through <b>ArgoCD</b> and <b>Atlantis</b>, giving every infrastructure change a reviewable, PR-based workflow across dev, staging and production.</li>
     <li>Instrument services with <b>OpenTelemetry</b> and operate <b>OpenObserve</b> and <b>Datadog</b> for distributed tracing, log aggregation, alerting and infrastructure monitoring, cutting the time it takes to detect and localize production issues.</li>
     <li>Built EKS monitoring as code: 30-day availability, latency and readiness <b>SLOs</b> with multi-window burn-rate paging, 21 Kubernetes and mesh alerts, and 6 dashboards generated in <b>Python</b> and applied with <b>OpenTofu</b>; cut ~490 noisy metric streams that were overloading the server.</li>
@@ -149,13 +151,13 @@
 </div>
 
 <div class="entry">
-  <div class="entry-head"><b>eSIM Platform — Infrastructure &amp; Observability</b></div>
+  <div class="entry-head"><b>Custom Atlantis-Style Plan/Apply Platform (Go, OpenTofu)</b></div>
   <ul>
-    <li>Designed and deployed containerized reverse-proxy infrastructure and Cloudflare-managed domain routing for an eSIM management platform across dev and production environments.</li>
-    <li>Automated deployment workflows with Docker Compose and AWS CodeDeploy, with OpenTelemetry-instrumented traces shipped to Datadog APM and OpenObserve for logs, alerting and infra monitoring.</li>
-    <li>Implemented security best practices including custom headers, request tracing, and environment-specific configuration management.</li>
+    <li>Built a self-hosted alternative to Atlantis for CardSelling v3: a Go controller with GitHub App webhooks and a no-JavaScript UI, SQS-queued plan/apply jobs run as Kubernetes Jobs on k3s, and saved plans applied from the PR with <code>/apply</code> before merge.</li>
+    <li>Security-first design: PR plans sandboxed in gVisor with read-only IRSA roles, a static guard on Terraform code (allowed providers/modules, no provisioners or credential overrides), and MFA-gated Cognito RBAC. Applies go only through an approval Lambda, behind an IAM boundary that hard-denies critical deletes.</li>
+    <li>Added nightly drift plans, workspace locks, single-use approved plans, NetworkPolicy/admission hardening, and OpenTelemetry metrics, logs and traces into OpenObserve. Backed by 140+ Go tests.</li>
   </ul>
-  <div class="stack"><b>Stack:</b> Terraform/OpenTofu, AWS (VPC, ALB, RDS, Route53, ACM, ECR, CodeDeploy, CloudWatch), Cloudflare, OpenTelemetry, OpenObserve, Datadog, IaC, CI/CD, Security</div>
+  <div class="stack"><b>Stack:</b> Go, OpenTofu, k3s, gVisor, IRSA, AWS (SQS, S3, Lambda, Cognito, KMS, ALB, ECR), GitHub Apps, OpenTelemetry, OpenObserve</div>
 </div>
 
 <div class="entry">

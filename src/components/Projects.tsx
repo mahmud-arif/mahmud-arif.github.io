@@ -22,6 +22,24 @@ const detailKeyMap: Record<string, string> = {
 
 const projects = [
   {
+    title: "CrownRoutes — EKS Platform",
+    description:
+      "Terraform-built EKS 1.37 platform: Karpenter Graviton/spot node pools, Istio ambient mesh with Gateway API behind a Cloudflare-proxied ALB, Argo CD with IAM Identity Center SSO, and keyless GitHub Actions → ECR via OIDC. Plus a cost-lean k3s stage with Cilium Gateway, HPA-scaled Go API and SOPS secrets.",
+    tags: ["EKS", "Karpenter", "Istio Ambient", "Gateway API", "Argo CD", "Terraform", "GitHub OIDC", "k3s"],
+    icons: [<SiKubernetes key="k8s" />, <SiArgo key="argo" />, <SiTerraform key="tf" />, <FiCloud key="aws" />],
+    color: "violet",
+    category: "Platform Engineering",
+  },
+  {
+    title: "Custom Plan/Apply Platform — Atlantis Alternative",
+    description:
+      "Self-hosted plan/apply service for OpenTofu, built in Go. GitHub App webhooks feed SQS-queued jobs that run as k3s Jobs. PR plans run sandboxed in gVisor with read-only IRSA roles, and a static guard checks the Terraform code. Applies happen from the PR via /apply after MFA approval in Cognito, through an approval Lambda and an IAM boundary that blocks critical deletes. Nightly drift plans, with OpenTelemetry data sent to OpenObserve.",
+    tags: ["Go", "OpenTofu", "k3s", "gVisor", "IRSA", "SQS", "Lambda", "Cognito", "GitHub Apps", "OpenObserve"],
+    icons: [<SiKubernetes key="k8s" />, <SiTerraform key="tf" />, <FiCloud key="aws" />],
+    color: "teal",
+    category: "IaC · GitOps",
+  },
+  {
     title: "Loto Project — Full Platform",
     description:
       "End-to-end lottery platform infrastructure on Kubernetes with ArgoCD GitOps, public CDN S3 buckets, OpenVPN access, Cloudflare zero-trust, Atlantis for Terraform PRs, and a full observability stack.",
